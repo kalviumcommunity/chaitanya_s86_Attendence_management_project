@@ -1,23 +1,18 @@
 package com.school;
 
 public class Student {
+    private static int nextStudentIdCounter = 1; // auto-increment counter
+    private int studentId;
     private String name;
-    private int rollNo;
 
-    public Student(String name, int rollNo) {
+    // constructor
+    public Student(String name) {
+        this.studentId = nextStudentIdCounter++;
         this.name = name;
-        this.rollNo = rollNo;
     }
 
-    public String getName() {
-        return name;
-    }
-
-    public int getRollNo() {
-        return rollNo;
-    }
-
-    public void printDetails() {
-        System.out.println("Student Name: " + name + ", Roll No: " + rollNo);
+    public void displayDetails() {
+        System.out.println("Student ID: S" + studentId);
+        System.out.println("Name: " + name);
     }
 }

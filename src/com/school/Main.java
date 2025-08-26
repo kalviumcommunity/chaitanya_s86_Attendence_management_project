@@ -2,24 +2,25 @@ package com.school;
 
 public class Main {
     public static void main(String[] args) {
-        // Students
-        Student[] students = new Student[2];
-        students[0] = new Student("Alice", 101);
-        students[1] = new Student("Bob", 102);
+        // Create Students
+        Student s1 = new Student("Alice");
+        Student s2 = new Student("Bob");
+        Student s3 = new Student("Charlie");
 
-        // Courses
-        Course[] courses = new Course[2];
-        courses[0] = new Course("Java Programming", "Mr. Sharma");
-        courses[1] = new Course("Data Structures", "Ms. Verma");
+        // Create Courses
+        Course c1 = new Course("Mathematics");
+        Course c2 = new Course("Physics");
+        Course c3 = new Course("Computer Science");
 
-        System.out.println("\n-- Student Details --");
-        for (Student s : students) {
-            s.printDetails();
-        }
+        // Display details
+        s1.displayDetails();
+        s2.displayDetails();
+        s3.displayDetails();
 
-        System.out.println("\n-- Course Details --");
-        for (Course c : courses) {
-            c.printDetails();
-        }
+        System.out.println("-------------------");
+
+        c1.displayDetails();
+        c2.displayDetails();
+        c3.displayDetails();
     }
 }
