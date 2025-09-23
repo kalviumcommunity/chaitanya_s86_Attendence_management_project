@@ -1,16 +1,15 @@
 package com.school;
 
 public class Person {
-    private static int nextIdCounter = 1;
-    protected int id;
-    protected String name;
+    private String id;
+    private String name;
 
-    public Person(String name) {
-        this.id = nextIdCounter++;
+    public Person(String id, String name) {
+        this.id = id;
         this.name = name;
     }
 
-    public int getId() {
+    public String getId() {
         return id;
     }
 
@@ -19,6 +18,7 @@ public class Person {
     }
 
     public void displayDetails() {
-        System.out.println("ID: " + id + ", Name: " + name);
+        System.out.println("ID: " + id);
+        System.out.println("Name: " + name);
     }
 }
