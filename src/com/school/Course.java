@@ -1,27 +1,15 @@
 package com.school;
 
 public class Course {
-    private static int nextId = 100;
-    private int courseId;
     private String courseName;
+    private String instructor;
 
-    // Constructor
-    public Course(String courseName) {
-        this.courseId = nextId++;
+    public Course(String courseName, String instructor) {
         this.courseName = courseName;
+        this.instructor = instructor;
     }
 
-    // Getters
-    public int getCourseId() {
-        return courseId;
-    }
-
-    public String getCourseName() {
-        return courseName;
-    }
-
-    // Display Method
-    public void displayCourse() {
-        System.out.println("Course ID: " + courseId + ", Name: " + courseName);
+    public void printDetails() {
+        System.out.println("Course Name: " + courseName + ", Instructor: " + instructor);
     }
 }
