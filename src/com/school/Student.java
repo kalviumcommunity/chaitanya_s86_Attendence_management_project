@@ -1,16 +1,15 @@
 package com.school;
 
-public class Student extends Person {
+public class Student extends Person implements Storable {
     private String gradeLevel;
 
-    public Student(String name, String gradeLevel) {
-        super(name);
+    public Student(String id, String name, String gradeLevel) {
+        super(id, name);
         this.gradeLevel = gradeLevel;
     }
 
     @Override
-    public void displayDetails() {
-        super.displayDetails();
-        System.out.println("Grade Level: " + gradeLevel + ", Role: Student");
+    public String toDataString() {
+        return getId() + "," + getName() + "," + gradeLevel;
     }
 }

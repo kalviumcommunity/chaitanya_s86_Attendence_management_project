@@ -1,19 +1,18 @@
 package com.school;
 
-public class AttendanceRecord {
-    private int studentId;
-    private String date;
-    private boolean present;
+public class AttendanceRecord implements Storable {
+    private String studentId;
+    private String courseId;
+    private String status;
 
-    public AttendanceRecord(int studentId, String date, boolean present) {
+    public AttendanceRecord(String studentId, String courseId, String status) {
         this.studentId = studentId;
-        this.date = date;
-        this.present = present;
+        this.courseId = courseId;
+        this.status = status;
     }
 
-    public void displayRecord() {
-        System.out.println("Attendance Record - Student ID: " + studentId
-                           + ", Date: " + date
-                           + ", Present: " + present);
+    @Override
+    public String toDataString() {
+        return studentId + "," + courseId + "," + status;
     }
 }

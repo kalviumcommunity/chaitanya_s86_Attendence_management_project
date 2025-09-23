@@ -1,15 +1,16 @@
 package com.school;
 
-public class Course {
+public class Course implements Storable {
+    private String courseId;
     private String courseName;
-    private String instructor;
 
-    public Course(String courseName, String instructor) {
+    public Course(String courseId, String courseName) {
+        this.courseId = courseId;
         this.courseName = courseName;
-        this.instructor = instructor;
     }
 
-    public void printDetails() {
-        System.out.println("Course Name: " + courseName + ", Instructor: " + instructor);
+    @Override
+    public String toDataString() {
+        return courseId + "," + courseName;
     }
 }
