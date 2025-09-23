@@ -1,27 +1,26 @@
 package com.school;
 
-public class Student {
-    private static int nextId = 1;
-    private int studentId;
-    private String name;
+public class Student extends Person implements Storable {
+    private String gradeLevel;
 
-    // Constructor
-    public Student(String name) {
-        this.studentId = nextId++;
-        this.name = name;
+    public Student(String id, String name, String gradeLevel) {
+        super(id, name);
+        this.gradeLevel = gradeLevel;
     }
 
-    // Getters
-    public int getStudentId() {
-        return studentId;
+    public String getGradeLevel() {
+        return gradeLevel;
     }
 
-    public String getName() {
-        return name;
+    public void displayDetails() {
+        System.out.println("Student ID: " + getId());
+        System.out.println("Name: " + getName());
+        System.out.println("Grade Level: " + gradeLevel);
+        System.out.println("---");
     }
 
-    // Display Method
-    public void displayStudent() {
-        System.out.println("Student ID: " + studentId + ", Name: " + name);
+    @Override
+    public String toDataString() {
+        return getId() + "," + getName() + "," + gradeLevel;
     }
 }

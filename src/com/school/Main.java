@@ -1,36 +1,36 @@
 package com.school;
 
 import java.util.ArrayList;
-import java.util.List;
 
 public class Main {
     public static void main(String[] args) {
-        // Create Students
-        Student student1 = new Student("Alice");
-        Student student2 = new Student("Bob");
 
-        // Create Courses
-        Course course1 = new Course("Mathematics");
-        Course course2 = new Course("Physics");
+        // Create lists of students
+        ArrayList<Student> students = new ArrayList<>();
+        students.add(new Student("S1", "Alice", "10th Grade"));
+        students.add(new Student("S2", "Bob", "11th Grade"));
 
-        // Display students and courses
-        student1.displayStudent();
-        student2.displayStudent();
-        course1.displayCourse();
-        course2.displayCourse();
+        // Courses
+        ArrayList<Course> courses = new ArrayList<>();
+        courses.add(new Course("C1", "Mathematics"));
+        courses.add(new Course("C2", "Science"));
 
-        // Attendance log
-        List<AttendanceRecord> attendanceLog = new ArrayList<>();
+        // Attendance records
+        ArrayList<AttendanceRecord> records = new ArrayList<>();
+        records.add(new AttendanceRecord("S1", "C1", "Present"));
+        records.add(new AttendanceRecord("S2", "C2", "Absent"));
 
-        // Add attendance records
-        attendanceLog.add(new AttendanceRecord(student1.getStudentId(), course1.getCourseId(), "Present"));
-        attendanceLog.add(new AttendanceRecord(student2.getStudentId(), course2.getCourseId(), "Absent"));
-        attendanceLog.add(new AttendanceRecord(student1.getStudentId(), course2.getCourseId(), "Late")); // Invalid
-
-        // Display records
-        System.out.println("\n--- Attendance Records ---");
-        for (AttendanceRecord record : attendanceLog) {
-            record.displayRecord();
+        // (Optional) display details
+        for (Student s : students) {
+            s.displayDetails(); // only if you added this method
         }
+
+        // Save to files
+        FileStorageService storage = new FileStorageService();
+        storage.saveData(students, "students.txt");
+        storage.saveData(courses, "courses.txt");
+        storage.saveData(records, "attendance_log.txt");
+
+        System.out.println("Data saved successfully!");
     }
 }
