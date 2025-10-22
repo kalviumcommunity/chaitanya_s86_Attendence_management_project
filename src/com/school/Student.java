@@ -1,27 +1,38 @@
 package com.school;
 
-public class Student {
-    private static int nextId = 1;
-    private int studentId;
-    private String name;
+public class Student extends Person {
+    private int rollNumber;
 
     // Constructor
     public Student(String name) {
-        this.studentId = nextId++;
-        this.name = name;
+        super(name);
+        this.rollNumber = -1; // unknown by default
     }
 
-    // Getters
+    public Student(String name, int rollNumber) {
+        super(name);
+        this.rollNumber = rollNumber;
+    }
+
+    // Getter for backward-compatible id (studentId)
     public int getStudentId() {
-        return studentId;
+        return getId();
     }
 
     public String getName() {
-        return name;
+        return super.getName();
     }
 
-    // Display Method
+    public int getRollNumber() {
+        return rollNumber;
+    }
+
+    // Polymorphic display
     public void displayStudent() {
-        System.out.println("Student ID: " + studentId + ", Name: " + name);
+        if (rollNumber > 0) {
+            System.out.println("Student ID: " + getId() + ", Name: " + getName() + ", Roll No: " + rollNumber);
+        } else {
+            System.out.println("Student ID: " + getId() + ", Name: " + getName());
+        }
     }
 }
