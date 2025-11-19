@@ -1,5 +1,147 @@
 # School Management System
 
+## Part 10: Capacity Management & Automatic Section Balancing
+
+### Overview
+This final part implements capacity management for courses and automatic section balancing. When a course reaches its maximum capacity, the system automatically creates new sections to accommodate additional students.
+
+### Changes Made in Part 10
+
+#### 1. **Enhanced Course Class**
+   - Added `maxCapacity` field (default: 30)
+   - Added `currentEnrollment` field to track enrolled students
+   - Added `section` field to identify course sections (A, B, C, etc.)
+   - Added constructor `Course(String name, String code, int maxCapacity)` to set custom capacity
+   - Added methods:
+     - `hasCapacity()`: Checks if course has available slots
+     - `getAvailableSlots()`: Returns number of available slots
+     - `incrementEnrollment()`: Increases enrollment count
+     - `decrementEnrollment()`: Decreases enrollment count
+   - Updated `toDataString()` to include capacity and section information
+   - Updated `displayCourse()` to show capacity and section
+
+#### 2. **Enhanced RegistrationService**
+   - Added `courseEnrollments` map to track student-course enrollments
+   - Added `courseSections` map to track all sections for each course
+   - Added `createCourse(String name, String code, int maxCapacity)` method
+   - Added `enrollStudentInCourse(int studentId, int courseId)` method:
+     - Checks if student is already enrolled
+     - Finds section with available capacity (automatic balancing)
+     - Creates new section automatically if all sections are full
+     - Updates enrollment counts
+   - Added `findAvailableSection()` private method for section balancing
+   - Added `createNewSection()` private method to create new sections (A-Z)
+   - Added `getCourseSections(int courseId)` to retrieve all sections
+   - Added `getTotalEnrollment(int courseId)` to get total enrollment across sections
+   - Added `getEnrolledStudents(int courseId)` to get list of enrolled student IDs
+   - Updated `saveAllRegistrations()` to save all course sections
+
+#### 3. **Updated Main.java**
+   - Updated to demonstrate capacity management
+   - Creates courses with custom capacity (5 students for demo)
+   - Enrolls students to demonstrate automatic section creation
+   - Added `displayCourseSections()` method to show section details
+   - Added capacity summary in final output
+
+### Key Features
+
+1. **Capacity Management**
+   - Each course has a maximum capacity
+   - System tracks current enrollment per section
+   - Prevents over-enrollment
+
+2. **Automatic Section Balancing**
+   - When a section reaches capacity, new sections are created automatically
+   - Sections are labeled A, B, C, etc. (up to Z)
+   - New enrollments are balanced across sections (prefers sections with most available slots)
+
+3. **Enrollment Tracking**
+   - Tracks which students are enrolled in which courses
+   - Prevents duplicate enrollments
+   - Maintains enrollment counts per section
+
+### Example Output
+
+```
+=== Course Enrollment with Capacity Management ===
+
+Enrolling students in Data Structures (Capacity: 5)...
+Enrolled Alice Johnson (ID: 1) in Data Structures - Section A (Enrollment: 1/5)
+Enrolled Bob Smith (ID: 2) in Data Structures - Section A (Enrollment: 2/5)
+Enrolled Charlie Brown (ID: 3) in Data Structures - Section A (Enrollment: 3/5)
+Enrolled Diana Prince (ID: 4) in Data Structures - Section A (Enrollment: 4/5)
+Enrolled Eve Wilson (ID: 5) in Data Structures - Section A (Enrollment: 5/5)
+
+Enrolling more students (should create Section B)...
+Created new section B for course Data Structures (Capacity: 5)
+Course Data Structures is at capacity. Created new section: B
+Enrolled Frank Miller (ID: 6) in Data Structures - Section B (Enrollment: 1/5)
+Enrolled Grace Lee (ID: 7) in Data Structures - Section B (Enrollment: 2/5)
+
+=== Course Sections Overview ===
+
+Course: Data Structures (CS201)
+Total Enrollment: 7
+Number of Sections: 2
+  Section A: 5/5 students
+  Section B: 2/5 students
+```
+
+### courses.txt Format
+
+The courses.txt file now includes capacity and section information:
+```
+id,name,code,maxCapacity,currentEnrollment,section
+1,Data Structures,CS201,5,5,A
+4,Data Structures,CS201,5,2,B
+2,Calculus I,MATH101,5,0,A
+3,English Literature,ENG101,5,0,A
+```
+
+### Git Operations
+
+#### Branch Creation
+```bash
+git checkout -b part-10
+```
+
+#### Commit Changes
+```bash
+git add .
+git commit -m "feat: Implement course capacity management and conclude project (Part 10)"
+git push -u origin part-10
+```
+
+#### Merge to Main (after PR approval)
+```bash
+git checkout main
+git pull origin main
+git merge part-10
+git push origin main
+```
+
+### Submission Checklist
+
+- [x] Created `part-10` branch
+- [x] Course.java updated with capacity management fields and methods
+- [x] RegistrationService.java enhanced with enrollment tracking and section balancing
+- [x] Automatic section creation implemented
+- [x] Main.java updated to demonstrate capacity management
+- [x] All files compile successfully
+- [x] Program runs and demonstrates automatic section creation
+- [x] courses.txt shows capacity and section information
+- [x] README.md updated with Part 10 documentation
+
+### Notes
+
+- Default course capacity is 30 students if not specified
+- Sections are automatically created when capacity is reached
+- Maximum of 26 sections (A-Z) per course
+- Enrollment is balanced across sections for optimal distribution
+- Each section maintains its own enrollment count
+
+---
+
 ## Part 9: SOLID Service Layer - RegistrationService & AttendanceService Separation
 
 ### Overview

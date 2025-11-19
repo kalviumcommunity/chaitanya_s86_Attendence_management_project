@@ -1,3 +1,4 @@
-1,Data Structures,CS201
-2,Calculus I,MATH101
-3,English Literature,ENG101
+1,Data Structures,CS201,5,5,A
+4,Data Structures,CS201,5,2,B
+2,Calculus I,MATH101,5,0,A
+3,English Literature,ENG101,5,0,A

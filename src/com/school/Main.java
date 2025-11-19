@@ -5,7 +5,7 @@ import java.util.List;
 public class Main {
     public static void main(String[] args) {
         System.out.println("Welcome to the School Management System");
-        System.out.println("Part 9: SOLID Service Layer - RegistrationService & AttendanceService Separation");
+        System.out.println("Part 10: Capacity Management & Automatic Section Balancing");
         System.out.println("========================================\n");
 
         // Instantiate services with dependency injection
@@ -18,6 +18,10 @@ public class Main {
         Student student1 = registrationService.registerStudent("Alice Johnson", 101);
         Student student2 = registrationService.registerStudent("Bob Smith", 102);
         Student student3 = registrationService.registerStudent("Charlie Brown");
+        Student student4 = registrationService.registerStudent("Diana Prince", 104);
+        Student student5 = registrationService.registerStudent("Eve Wilson", 105);
+        Student student6 = registrationService.registerStudent("Frank Miller", 106);
+        Student student7 = registrationService.registerStudent("Grace Lee", 107);
         System.out.println("Registered " + registrationService.getStudents().size() + " students.\n");
 
         // Register teachers using registrationService
@@ -34,16 +38,39 @@ public class Main {
         Staff staff3 = registrationService.registerStaff("David Wilson", "Maintenance");
         System.out.println("Registered " + registrationService.getStaffMembers().size() + " staff members.\n");
 
-        // Create courses using registrationService
-        System.out.println("=== Creating Courses ===");
-        Course course1 = registrationService.createCourse("Data Structures", "CS201");
-        Course course2 = registrationService.createCourse("Calculus I", "MATH101");
-        Course course3 = registrationService.createCourse("English Literature", "ENG101");
-        System.out.println("Created " + registrationService.getCourses().size() + " courses.\n");
+        // Create courses with capacity using registrationService
+        System.out.println("=== Creating Courses with Capacity ===");
+        Course course1 = registrationService.createCourse("Data Structures", "CS201", 5); // Small capacity for demo
+        Course course2 = registrationService.createCourse("Calculus I", "MATH101", 5);
+        Course course3 = registrationService.createCourse("English Literature", "ENG101", 5);
+        System.out.println("Created " + registrationService.getCourses().size() + " courses with capacity limits.\n");
 
         // Display school directory using registrationService
         System.out.println("=== School Directory ===");
         displaySchoolDirectory(registrationService);
+        System.out.println();
+
+        // Demonstrate capacity management and automatic section balancing
+        System.out.println("=== Course Enrollment with Capacity Management ===");
+        System.out.println("\nEnrolling students in Data Structures (Capacity: 5)...");
+        
+        // Enroll first 5 students to fill Section A
+        List<Student> allStudents = registrationService.getStudents();
+        for (int i = 0; i < Math.min(5, allStudents.size()); i++) {
+            registrationService.enrollStudentInCourse(allStudents.get(i).getId(), course1.getId());
+        }
+        
+        System.out.println("\nEnrolling more students (should create Section B)...");
+        // Enroll additional students - should create new sections automatically
+        if (allStudents.size() > 5) {
+            registrationService.enrollStudentInCourse(allStudents.get(5).getId(), course1.getId());
+        }
+        if (allStudents.size() > 6) {
+            registrationService.enrollStudentInCourse(allStudents.get(6).getId(), course1.getId());
+        }
+        
+        System.out.println("\n=== Course Sections Overview ===");
+        displayCourseSections(registrationService, course1.getId());
         System.out.println();
 
         // Mark attendance using IDs
@@ -70,9 +97,39 @@ public class Main {
         System.out.println("Total Students: " + registrationService.getStudents().size());
         System.out.println("Total Teachers: " + registrationService.getTeachers().size());
         System.out.println("Total Staff: " + registrationService.getStaffMembers().size());
-        System.out.println("Total Courses: " + registrationService.getCourses().size());
+        System.out.println("Total Courses (including sections): " + registrationService.getCourses().size());
         System.out.println("Total Attendance Records: " + attendanceService.getAttendanceRecords().size());
-        System.out.println("\nPart 9 implementation complete!");
+        
+        // Display capacity summary
+        System.out.println("\n=== Capacity Summary ===");
+        for (Course course : registrationService.getCourses()) {
+            if (course.getSection().equals("A")) { // Only show base courses
+                int totalEnrollment = registrationService.getTotalEnrollment(course.getId());
+                int sectionCount = registrationService.getCourseSections(course.getId()).size();
+                System.out.println(course.getName() + " (" + course.getCode() + "): " +
+                                 totalEnrollment + " students enrolled across " + sectionCount + " section(s)");
+            }
+        }
+        
+        System.out.println("\nPart 10 implementation complete!");
+    }
+
+    public static void displayCourseSections(RegistrationService regService, int courseId) {
+        Course baseCourse = regService.findCourseById(courseId);
+        if (baseCourse == null) {
+            System.out.println("Course not found.");
+            return;
+        }
+
+        List<Course> sections = regService.getCourseSections(courseId);
+        System.out.println("\nCourse: " + baseCourse.getName() + " (" + baseCourse.getCode() + ")");
+        System.out.println("Total Enrollment: " + regService.getTotalEnrollment(courseId));
+        System.out.println("Number of Sections: " + sections.size());
+        
+        for (Course section : sections) {
+            System.out.println("  Section " + section.getSection() + ": " + 
+                             section.getCurrentEnrollment() + "/" + section.getMaxCapacity() + " students");
+        }
     }
 
     public static void displaySchoolDirectory(RegistrationService regService) {
